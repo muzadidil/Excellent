@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contoh 5 — Minimal Brutalism</title>
+<style>
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray-dark: #1A1A1A;
+  --gray-light: #F5F5F5;
+  --accent: #FF4444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Courier New', monospace;
+  line-height: 1.8;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--black);
+  color: var(--white);
+  padding: 24px;
+  border-bottom: 4px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.hero {
+  margin-bottom: 80px;
+  border: 4px solid var(--black);
+  padding: 60px 40px;
+  background: var(--gray-light);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.block {
+  background: var(--gray-light);
+  border: 3px solid var(--black);
+  padding: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.block:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.block h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.block p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.accent-line {
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 20px;
+  transition: width 0.3s;
+}
+
+.block:hover .accent-line {
+  width: 80px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.feature-item {
+  border-left: 4px solid var(--accent);
+  padding-left: 24px;
+}
+
+.feature-item h4 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.feature-item p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.cta-section {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 40px;
+  border: 4px solid var(--accent);
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cta-section p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-button {
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  padding: 16px 48px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Courier New', monospace;
+}
+
+.cta-button:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translate(2px, 2px);
+}
+
+footer {
+  background: var(--gray-light);
+  padding: 40px 24px;
+  border-top: 4px solid var(--black);
+  text-align: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 16px;
+    font-size: 0.8rem;
+  }
+  .hero {
+    padding: 40px 20px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-section {
+    padding: 40px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">EXCELLENT</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contoh2.html">02</a></li>
+      <li><a href="contoh3.html">03</a></li>
+      <li><a href="contoh4.html">04</a></li>
+      <li><a href="contoh5.html">05</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1>Minimal Brutalism</h1>
+    <p>Raw. Bold. Direct. Desain tanpa hiasan dengan filosofi less is more. Typography sebagai raja, whitespace sebagai raja kedua.</p>
+  </section>
+
+  <div class="grid">
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Structure</h3>
+      <p>Arsitektur desain yang kuat. Setiap elemen memiliki tujuan. Tidak ada yang berlebihan, tidak ada yang kurang.</p>
+    </div>
+
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Honesty</h3>
+      <p>Kejujuran dalam desain. Material ditampilkan apa adanya. Transparansi dalam setiap aspek komunikasi visual.</p>
+    </div>
+
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Power</h3>
+      <p>Kekuatan dalam kesederhanaan. Typography yang bold. Kontras yang tajam menciptakan dampak visual maksimal.</p>
+    </div>
+
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Purpose</h3>
+      <p>Setiap desain keputusan memiliki alasan. Fungsionalitas di atas estetika. Namun estetika lahir dari fungsi.</p>
+    </div>
+
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Clarity</h3>
+      <p>Kejelasan komunikasi adalah prioritas. Tidak ada ambiguitas. Pesan langsung dan kuat diterima audience.</p>
+    </div>
+
+    <div class="block">
+      <div class="accent-line"></div>
+      <h3>Legacy</h3>
+      <p>Desain yang bertahan lama. Tidak mengikuti tren sesaat. Ciptakan sesuatu yang akan relevan bertahun-tahun.</p>
+    </div>
+  </div>
+
+  <section class="feature-grid">
+    <div class="feature-item">
+      <h4>01. Typography First</h4>
+      <p>Font selection adalah keputusan desain terpenting. Monospace dan serif menciptakan identitas yang kuat dan memorable untuk brand Anda.</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>02. Whitespace Master</h4>
+      <p>Ruang kosong bukan pemborosan. Whitespace adalah elemen desain yang seaktif elemen lainnya. Memberikan napas pada desain.</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>03. Grid System</h4>
+      <p>Sistem grid yang konsisten menciptakan harmoni. Setiap elemen snap ke grid. Presisi dan order adalah kunci minimalism.</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>04. Contrast Matters</h4>
+      <p>Kontras warna dan ukuran menciptakan hierarchy. Black dan white adalah pilihan yang paling kuat dan timeless.</p>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to Simplify?</h2>
+    <p>Desain minimal tidak berarti membosankan. Sebaliknya, kesederhanaan menciptakan elegance yang timeless dan professional.</p>
+    <button class="cta-button">Get Started</button>
+  </section>
+</div>
+
+<footer>
+  <p>&copy; 2026 Excellent Tiket. Less is more.</p>
+</footer>
+
+</body>
+</html>
