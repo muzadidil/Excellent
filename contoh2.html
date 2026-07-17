@@ -3,254 +3,934 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Contoh 2 — Modern Card Design</title>
+<title>Exelent Tiket — Contoh 2 · Golden Hour</title>
+<meta name="description" content="Exelent Tiket, Jl. Raya Lumajang – Jember. Cek harga tiket pesawat hari ini dan pesan langsung lewat WhatsApp. Desain alternatif 2: Golden Hour." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-:root {
-  --primary: #6366F1;
-  --primary-dark: #4F46E5;
-  --accent: #EC4899;
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --text: #F1F5F9;
-  --text-muted: #94A3B8;
+/* ============================================================
+   EXELENT TIKET — Contoh 2
+   Tema: "Golden Hour" — terang, editorial, jendela pesawat saat
+   matahari terbit. Kebalikan total dari tema gelap di Beranda.
+   ============================================================ */
+:root{
+  --cream:      #FBF7F0;   /* latar utama: kertas hangat */
+  --cream-2:    #F3ECDD;   /* panel seksi */
+  --line:       #E7DEC9;   /* garis pemisah */
+  --card:       #FFFFFF;
+  --ink:        #1C2B27;   /* teks: hijau-tinta pekat */
+  --muted:      #71807A;
+  --teal:       #0F5D50;   /* aksen utama: zamrud */
+  --teal-dark:  #0B463C;
+  --coral:      #E8643C;   /* aksen hangat: senja */
+  --gold:       #F0B12F;
+  --wa:         #1FAF54;
+  --wa-dark:    #178A42;
+  --radius:     18px;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-  min-height: 100vh;
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Figtree', system-ui, sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
 }
 
-header {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  padding: 16px 24px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
-}
+::selection{ background:var(--gold); color:var(--ink); }
+a{ color:inherit; }
+:focus-visible{ outline:3px solid var(--coral); outline-offset:3px; border-radius:6px; }
 
-nav {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.serif{ font-family:'Fraunces', Georgia, serif; }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 2px;
+/* ============ NAVBAR ============ */
+.nav{
+  position:sticky; top:0; z-index:80;
+  background:#fbf7f0d9;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
 }
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
+.nav-in{
+  max-width:1140px; margin:0 auto; padding:12px 24px;
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
 }
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.3s;
+.brand{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; font-weight:800; font-size:1.12rem;
+  letter-spacing:-.01em;
 }
-
-.nav-links a:hover {
-  opacity: 0.8;
+.brand .mark{
+  width:36px; height:36px; border-radius:50%;
+  background:var(--teal); color:var(--cream);
+  display:grid; place-items:center; font-size:1rem;
+  box-shadow:0 4px 14px #0f5d5038;
 }
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 60px 24px;
+.brand em{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+  color:var(--teal);
 }
-
-.hero {
-  text-align: center;
-  margin-bottom: 80px;
+.nav-links{
+  display:flex; gap:2px; list-style:none;
+  margin-left:auto; align-items:center;
 }
-
-.hero h1 {
-  font-size: clamp(2rem, 8vw, 3.5rem);
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.nav-links a{
+  display:block; padding:8px 14px; border-radius:999px;
+  font-size:.86rem; font-weight:600; text-decoration:none;
+  color:var(--muted);
+  transition:color .2s, background .2s;
+  white-space:nowrap;
 }
-
-.hero p {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto 32px;
+.nav-links a:hover{ color:var(--ink); background:#1c2b270d; }
+.nav-links a[aria-current="page"]{
+  background:var(--ink); color:var(--cream);
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 60px;
+.nav-wa{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--wa); color:#fff; text-decoration:none;
+  font-size:.85rem; font-weight:700;
+  padding:9px 18px; border-radius:999px;
+  box-shadow:0 6px 18px #1faf5440;
+  transition:background .2s, transform .2s;
 }
+.nav-wa:hover{ background:var(--wa-dark); transform:translateY(-1px); }
 
-.card {
-  background: var(--surface);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 16px;
-  padding: 32px 24px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
-  transition: left 0.3s ease;
-  z-index: -1;
-}
-
-.card:hover::before {
-  left: 0;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--primary);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-}
-
-.card-icon {
-  font-size: 2.5rem;
-  margin-bottom: 16px;
-}
-
-.card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
-  color: var(--text);
-}
-
-.card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.cta-button {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  padding: 12px 32px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: transform 0.3s, box-shadow 0.3s;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-.cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.4);
-}
-
-footer {
-  background: var(--surface);
-  padding: 32px 24px;
-  text-align: center;
-  color: var(--text-muted);
-  margin-top: 80px;
-  border-top: 1px solid rgba(99, 102, 241, 0.1);
-}
-
-@media (max-width: 640px) {
-  .nav-links {
-    gap: 16px;
-    font-size: 0.9rem;
+@media (max-width:880px){
+  .nav-links{
+    order:3; width:100%; margin-left:0;
+    overflow-x:auto; padding-bottom:2px;
+    scrollbar-width:none;
   }
-  .grid {
-    grid-template-columns: 1fr;
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-wa{ margin-left:auto; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  max-width:1140px; margin:0 auto;
+  padding:64px 24px 24px;
+  display:grid; grid-template-columns:1.12fr .88fr;
+  gap:56px; align-items:center;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.78rem; font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--teal);
+  margin-bottom:20px;
+}
+.eyebrow::before{
+  content:""; width:34px; height:2px; background:var(--coral);
+  border-radius:2px;
+}
+.hero h1{
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:clamp(2.5rem, 5.6vw, 4rem);
+  line-height:1.1; letter-spacing:-.02em;
+}
+.hero h1 em{
+  font-style:italic; color:var(--coral); font-weight:600;
+}
+.hero .sub{
+  margin-top:20px; max-width:480px;
+  color:var(--muted); font-size:1.05rem;
+}
+.hero .sub strong{ color:var(--ink); }
+.hero-actions{
+  display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:14px 28px; border-radius:999px;
+  font-weight:700; font-size:.95rem; text-decoration:none;
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn-wa{
+  background:var(--wa); color:#fff;
+  box-shadow:0 10px 26px #1faf5445;
+}
+.btn-wa:hover{ background:var(--wa-dark); transform:translateY(-2px); }
+.btn-ghost{
+  background:transparent; color:var(--ink);
+  border:1.5px solid #1c2b2733;
+}
+.btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+.btn svg{ width:19px; height:19px; flex-shrink:0; }
+
+.trust{
+  display:flex; align-items:center; gap:14px;
+  margin-top:30px; flex-wrap:wrap;
+}
+.trust .stars{ color:var(--gold); letter-spacing:2px; font-size:.95rem; }
+.trust .t{ font-size:.85rem; color:var(--muted); }
+.trust .t b{ color:var(--ink); }
+
+/* ---- jendela pesawat (CSS murni) ---- */
+.window-wrap{
+  position:relative;
+  display:flex; justify-content:center;
+  padding:20px 0;
+}
+.window{
+  position:relative;
+  width:min(300px, 82%);
+  aspect-ratio:5/7;
+  border-radius:150px;
+  background:#FFFDF8;
+  box-shadow:
+    0 30px 70px #1c2b2726,
+    inset 0 2px 0 #ffffff;
+  padding:16px;
+}
+.window .glass{
+  position:relative; width:100%; height:100%;
+  border-radius:134px; overflow:hidden;
+  background:linear-gradient(180deg,
+    #23325E 0%, #4E4380 26%, #A05473 46%,
+    #E8643C 64%, #F0B12F 80%, #FBD9A2 100%);
+  box-shadow:inset 0 0 0 6px #E9E0CE, inset 0 10px 30px #00000030;
+}
+.window .sun{
+  position:absolute; left:50%; top:63%;
+  width:64px; height:64px; margin-left:-32px;
+  border-radius:50%;
+  background:#FFE9B8;
+  box-shadow:0 0 40px 18px #f0b12f99, 0 0 90px 40px #e8643c55;
+}
+.window .cloud{
+  position:absolute; border-radius:999px;
+  background:#ffffff; filter:blur(1px); opacity:.9;
+}
+.window .c1{ width:110px; height:26px; left:-18px;  top:56%; }
+.window .c2{ width:150px; height:30px; right:-30px; top:66%; opacity:.75; }
+.window .c3{ width:80px;  height:20px; left:22%;    top:76%; opacity:.85; }
+.window .wing{
+  position:absolute; bottom:-4%; left:-24%;
+  width:150%; height:30%;
+  background:linear-gradient(175deg, #46555F, #263238 70%);
+  border-radius:100% 100% 0 0 / 160% 160% 0 0;
+  transform:rotate(-7deg);
+}
+.window .plane-far{
+  position:absolute; top:22%; right:20%;
+  color:#ffffffbb; font-size:.85rem;
+  animation:drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{ transform:translate(0,0)   rotate(12deg); }
+  to  { transform:translate(-26px,-12px) rotate(12deg); }
+}
+
+/* kartu kecil mengambang di sekitar jendela */
+.float-card{
+  position:absolute; z-index:2;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:12px 16px;
+  box-shadow:0 16px 40px #1c2b2722;
+  animation:bob 6s ease-in-out infinite alternate;
+}
+@keyframes bob{
+  from{ transform:translateY(0); }
+  to  { transform:translateY(-10px); }
+}
+.float-card .fc-top{
+  font-size:.68rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+.float-card .fc-main{
+  font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+}
+.fc-route{ top:9%; left:0; }
+.fc-route .fc-main b{ color:var(--teal); }
+.fc-sent{ bottom:7%; right:0; animation-delay:1.6s; }
+.fc-sent .fc-main{ font-size:.92rem; font-family:'Figtree', sans-serif; font-weight:700; }
+.fc-sent .ok{
+  display:inline-grid; place-items:center;
+  width:20px; height:20px; border-radius:50%;
+  background:var(--wa); color:#fff; font-size:.7rem; margin-right:6px;
+}
+
+/* ============ MARQUEE DESTINASI ============ */
+.marquee{
+  margin-top:64px;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:16px 0; overflow:hidden;
+  background:var(--cream-2);
+}
+.marquee-track{
+  display:flex; gap:52px; width:max-content;
+  animation:slide 32s linear infinite;
+}
+.marquee span{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+  font-size:1.25rem; color:var(--ink); white-space:nowrap;
+  display:inline-flex; align-items:center; gap:52px;
+}
+.marquee span::after{ content:"✈"; font-style:normal; color:var(--coral); font-size:.9rem; }
+@keyframes slide{
+  from{ transform:translateX(0); }
+  to  { transform:translateX(-50%); }
+}
+
+/* ============ SEKSI UMUM ============ */
+.sec{
+  max-width:1140px; margin:0 auto; padding:76px 24px 0;
+}
+.sec-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; margin-bottom:34px;
+}
+.sec-head h2{
+  font-family:'Fraunces', Georgia, serif; font-weight:600;
+  font-size:clamp(1.7rem, 3.6vw, 2.4rem); letter-spacing:-.02em;
+  line-height:1.15;
+}
+.sec-head h2 em{ font-style:italic; color:var(--coral); }
+.sec-head .note{
+  font-size:.82rem; color:var(--muted);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.sec-head .note .dot{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--coral);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ============ TAB FILTER ============ */
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+.tab{
+  font-family:'Figtree', sans-serif;
+  font-size:.84rem; font-weight:600;
+  background:transparent; color:var(--muted);
+  border:1.5px solid #1c2b2726;
+  padding:8px 18px; border-radius:999px; cursor:pointer;
+  transition:all .2s;
+}
+.tab:hover{ border-color:var(--ink); color:var(--ink); }
+.tab.active{
+  background:var(--ink); border-color:var(--ink); color:var(--cream);
+}
+
+/* ============ DAFTAR HARGA ============ */
+.fares{ display:flex; flex-direction:column; gap:14px; }
+.fare{
+  display:grid;
+  grid-template-columns:1.05fr 1.5fr .8fr auto;
+  gap:20px; align-items:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 24px;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s;
+  animation:up .5s ease both;
+}
+@keyframes up{
+  from{ opacity:0; transform:translateY(14px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+.fare:hover{
+  transform:translateY(-3px);
+  border-color:#d9ceb4;
+  box-shadow:0 18px 44px #1c2b2718;
+}
+.airline{ display:flex; align-items:center; gap:12px; min-width:0; }
+.airline .badge{
+  width:38px; height:38px; border-radius:12px; flex-shrink:0;
+  display:grid; place-items:center;
+  font-weight:800; font-size:.78rem; color:#fff;
+}
+.airline .nm{ font-weight:700; font-size:.95rem; line-height:1.25; }
+.airline .cd{ font-size:.74rem; color:var(--muted); }
+
+.route{
+  display:flex; align-items:center; gap:14px; min-width:0;
+}
+.route .pt{ text-align:center; }
+.route .pt .tm{ font-weight:800; font-size:1.02rem; }
+.route .pt .ap{ font-size:.72rem; color:var(--muted); letter-spacing:.08em; }
+.route .lane{
+  flex:1; position:relative; height:20px; min-width:60px;
+  display:flex; align-items:center;
+}
+.route .lane::before{
+  content:""; width:100%; border-top:2px dashed #cfc6ae;
+}
+.route .lane .pl{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-54%);
+  color:var(--teal); font-size:.9rem;
+  background:var(--card); padding:0 6px;
+  transition:left .5s cubic-bezier(.5,0,.3,1);
+}
+.fare:hover .lane .pl{ left:78%; }
+.route .lane .du{
+  position:absolute; left:50%; bottom:-14px; transform:translateX(-50%);
+  font-size:.66rem; color:var(--muted); white-space:nowrap;
+}
+
+.fprice{ text-align:right; }
+.fprice .lbl{
+  font-size:.66rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+.fprice .val{
+  font-family:'Fraunces', serif; font-weight:600;
+  font-size:1.45rem; line-height:1.2; color:var(--teal);
+  white-space:nowrap;
+}
+.fprice .val small{ font-size:.85rem; color:var(--muted); }
+.fprice .per{ font-size:.68rem; color:var(--muted); }
+
+.fare .btn-wa{ padding:11px 20px; font-size:.86rem; }
+.fare.habis{ opacity:.55; filter:saturate(.3); }
+.fare.habis:hover{ transform:none; box-shadow:none; }
+.tag-habis{
+  display:inline-block; padding:10px 20px; border-radius:999px;
+  background:var(--cream-2); color:#9a7f66;
+  font-weight:800; font-size:.82rem;
+  border:1.5px dashed #d9ceb4; cursor:not-allowed;
+  white-space:nowrap;
+}
+.empty{
+  text-align:center; color:var(--muted); font-size:.9rem; padding:36px 0;
+}
+
+/* mobile: baris harga jadi kartu bertumpuk */
+@media (max-width:820px){
+  .fare{
+    grid-template-columns:1fr auto;
+    grid-template-areas:
+      "airline airline"
+      "route   route"
+      "price   action";
+    row-gap:16px;
   }
+  .airline{ grid-area:airline; }
+  .route{ grid-area:route; }
+  .fprice{ grid-area:price; text-align:left; }
+  .fare > .act{ grid-area:action; }
+}
+
+/* ============ LANGKAH ============ */
+.steps-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  counter-reset:step;
+}
+.stp{
+  position:relative;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:30px 26px 26px;
+  transition:transform .2s, box-shadow .2s;
+}
+.stp:hover{ transform:translateY(-3px); box-shadow:0 16px 40px #1c2b2715; }
+.stp .num{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+  font-size:2.4rem; color:var(--coral); line-height:1;
+}
+.stp h3{ font-size:1.05rem; margin:14px 0 6px; }
+.stp p{ font-size:.88rem; color:var(--muted); }
+
+/* ============ KEUNGGULAN ============ */
+.why-band{
+  background:var(--cream-2);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:44px 38px;
+}
+.why-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:26px;
+  margin-top:8px;
+}
+.why h3{
+  font-family:'Fraunces', Georgia, serif; font-weight:600;
+  font-size:clamp(1.5rem, 3vw, 2rem); letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+.why h3 em{ font-style:italic; color:var(--teal); }
+.wy .ico{
+  width:46px; height:46px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line);
+  display:grid; place-items:center; font-size:1.25rem;
+  margin-bottom:14px;
+}
+.wy h4{ font-size:.98rem; margin-bottom:4px; }
+.wy p{ font-size:.84rem; color:var(--muted); }
+
+/* ============ TESTIMONI ============ */
+.testi-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.tst{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:28px 26px;
+  transition:transform .2s, box-shadow .2s;
+}
+.tst:hover{ transform:translateY(-3px); box-shadow:0 16px 40px #1c2b2715; }
+.tst .q{
+  font-family:'Fraunces', serif; font-style:italic;
+  font-size:1.02rem; line-height:1.55;
+}
+.tst .q::before{ content:"“"; color:var(--coral); font-size:1.3em; }
+.tst .q::after{ content:"”"; color:var(--coral); font-size:1.3em; }
+.tst .who{
+  margin-top:18px; padding-top:14px;
+  border-top:1px dashed var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:.8rem;
+}
+.tst .who b{ font-size:.86rem; }
+.tst .who span{ color:var(--muted); letter-spacing:.06em; }
+
+/* ============ FAQ ============ */
+.faq-wrap{ max-width:760px; margin:0 auto; }
+.faq-wrap details{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; margin-bottom:12px; overflow:hidden;
+  transition:border-color .2s;
+}
+.faq-wrap details[open]{ border-color:#d9ceb4; }
+.faq-wrap summary{
+  cursor:pointer; list-style:none;
+  padding:18px 22px; font-weight:700; font-size:.95rem;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.faq-wrap summary::-webkit-details-marker{ display:none; }
+.faq-wrap summary::after{
+  content:"+"; color:var(--coral);
+  font-family:'Fraunces', serif; font-size:1.4rem; flex-shrink:0;
+  transition:transform .2s;
+}
+.faq-wrap details[open] summary::after{ transform:rotate(45deg); }
+.faq-wrap details p{ padding:0 22px 18px; font-size:.87rem; color:var(--muted); }
+
+/* ============ CTA BAND ============ */
+.cta-band{
+  background:linear-gradient(150deg, var(--teal), var(--teal-dark));
+  color:var(--cream);
+  border-radius:28px;
+  padding:52px 46px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:30px; flex-wrap:wrap;
+  position:relative; overflow:hidden;
+}
+.cta-band::before{
+  content:"✈";
+  position:absolute; right:-20px; bottom:-38px;
+  font-size:11rem; opacity:.07; transform:rotate(-12deg);
+}
+.cta-band h2{
+  font-family:'Fraunces', Georgia, serif; font-weight:600;
+  font-size:clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing:-.02em;
+  line-height:1.15;
+}
+.cta-band h2 em{ font-style:italic; color:var(--gold); }
+.cta-band .info{
+  margin-top:14px; font-size:.9rem; color:#d7e6df;
+}
+.cta-actions{
+  display:flex; flex-direction:column; gap:12px; align-items:center;
+  position:relative; z-index:1;
+}
+.maps-link{
+  font-size:.83rem; color:#cfe4da; text-decoration:none;
+  border-bottom:1px dashed #cfe4da77;
+}
+.maps-link:hover{ color:#fff; }
+
+/* ============ FOOTER ============ */
+footer{
+  margin-top:80px; border-top:1px solid var(--line);
+}
+.foot-in{
+  max-width:1140px; margin:0 auto; padding:34px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+  font-size:.8rem; color:var(--muted);
+}
+.foot-in .fbrand{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+  color:var(--ink); font-size:.95rem;
+}
+.foot-in a{ color:var(--muted); text-decoration:none; }
+.foot-in a:hover{ color:var(--ink); }
+.foot-nav{ display:flex; gap:18px; flex-wrap:wrap; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:960px){
+  .hero{ grid-template-columns:1fr; gap:44px; padding-top:48px; }
+  .window-wrap{ order:-1; }
+  .fc-route{ left:4%; }
+  .fc-sent{ right:4%; }
+  .why-grid{ grid-template-columns:repeat(2,1fr); }
+  .testi-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .steps-grid{ grid-template-columns:1fr; }
+  .why-grid{ grid-template-columns:1fr; }
+  .why-band{ padding:32px 24px; }
+  .cta-band{ padding:38px 28px; }
+  .cta-actions{ width:100%; align-items:stretch; text-align:center; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+  html{ scroll-behavior:auto; }
 }
 </style>
 </head>
 <body>
 
-<header>
-  <nav>
-    <div class="logo">Excellent</div>
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark">✈</span>
+      <span>Exelent <em>Tiket</em></span>
+    </a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="contoh2.html">Contoh 2</a></li>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="contoh2.html" aria-current="page">Contoh 2</a></li>
       <li><a href="contoh3.html">Contoh 3</a></li>
       <li><a href="contoh4.html">Contoh 4</a></li>
       <li><a href="contoh5.html">Contoh 5</a></li>
     </ul>
-  </nav>
+    <a class="nav-wa" id="topWa" href="#" target="_blank" rel="noopener">💬 Chat Admin</a>
+  </div>
 </header>
 
-<div class="container">
+<main>
+  <!-- ============ HERO ============ -->
   <section class="hero">
-    <h1>Modern Card Design</h1>
-    <p>Desain minimalis dengan gradient yang halus dan animasi smooth hover effect. Cocok untuk portfolio atau showcase produk.</p>
+    <div>
+      <p class="eyebrow">Agen Tiket Pesawat · Lumajang – Jember</p>
+      <h1>Pesan tiket pesawat <em>semudah kirim chat.</em></h1>
+      <p class="sub">Tanpa aplikasi, tanpa akun, tanpa ribet. Cek harga hari ini, klik tombol hijau, dan <strong>e-ticket dikirim langsung ke WhatsApp kamu</strong>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9A9.87 9.87 0 0 0 12.04 2m0 18.01h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.2-8.24 8.2m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.27"/></svg>
+          Tanya Admin
+        </a>
+        <a class="btn btn-ghost" href="#harga">Lihat Harga ↓</a>
+      </div>
+      <div class="trust">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="t"><b>Ratusan tiket</b> diterbitkan · dilayani langsung dari kantor kami</span>
+      </div>
+    </div>
+
+    <div class="window-wrap" aria-hidden="true">
+      <div class="float-card fc-route">
+        <div class="fc-top">Penerbangan</div>
+        <div class="fc-main">SUB <b>→</b> DPS · <b>Rp 702rb</b></div>
+      </div>
+      <div class="window">
+        <div class="glass">
+          <span class="plane-far">✈</span>
+          <span class="sun"></span>
+          <span class="cloud c1"></span>
+          <span class="cloud c2"></span>
+          <span class="cloud c3"></span>
+          <span class="wing"></span>
+        </div>
+      </div>
+      <div class="float-card fc-sent">
+        <div class="fc-top">WhatsApp</div>
+        <div class="fc-main"><span class="ok">✓</span>E-ticket terkirim</div>
+      </div>
+    </div>
   </section>
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">🚀</div>
-      <h3>Performance</h3>
-      <p>Lightning-fast loading dengan optimasi gambar dan CSS yang ringan. Performa maksimal di semua device.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🎨</div>
-      <h3>Design</h3>
-      <p>Estetika modern dengan warna gradien yang menarik. Setiap detail dipikirkan untuk pengalaman pengguna terbaik.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📱</div>
-      <h3>Responsive</h3>
-      <p>Sempurna di desktop, tablet, dan mobile. Layout otomatis menyesuaikan ukuran layar dengan sempurna.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">💡</div>
-      <h3>Innovation</h3>
-      <p>Fitur-fitur terbaru dengan teknologi web modern. Selalu update dengan trend desain terkini.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔒</div>
-      <h3>Security</h3>
-      <p>Keamanan data pengguna adalah prioritas utama. Enkripsi dan protokol keamanan terbaik diterapkan.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">⭐</div>
-      <h3>Quality</h3>
-      <p>Kualitas premium dengan attention to detail. Testing menyeluruh sebelum release ke production.</p>
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Jakarta</span><span>Bali</span><span>Makassar</span><span>Balikpapan</span><span>Medan</span><span>Surabaya</span>
     </div>
   </div>
 
-  <div style="text-align: center;">
-    <button class="cta-button">Pelajari Lebih Lanjut</button>
-  </div>
-</div>
+  <!-- ============ HARGA ============ -->
+  <section class="sec" id="harga">
+    <div class="sec-head">
+      <h2>Harga <em>hari ini</em></h2>
+      <span class="note"><span class="dot"></span> Update: <span id="updatedAt"></span> · konfirmasi final via admin</span>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter tujuan"></div>
+    <div class="fares" id="fares" aria-live="polite"></div>
+  </section>
 
+  <!-- ============ LANGKAH ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Tiga langkah, <em>selesai.</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="stp">
+        <span class="num">01</span>
+        <h3>Pilih penerbangan</h3>
+        <p>Lihat rute, jam berangkat, dan harga pada daftar di atas. Semua harga tertera jelas.</p>
+      </div>
+      <div class="stp">
+        <span class="num">02</span>
+        <h3>Klik & kirim chat</h3>
+        <p>Detail penerbangan otomatis terisi di WhatsApp. Tambahkan tanggal dan jumlah penumpang.</p>
+      </div>
+      <div class="stp">
+        <span class="num">03</span>
+        <h3>Bayar & terbang</h3>
+        <p>Admin konfirmasi total dan cara bayar. E-ticket resmi langsung masuk ke WhatsApp kamu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEUNGGULAN ============ -->
+  <section class="sec why">
+    <div class="why-band">
+      <h3>Kenapa pesan lewat <em>Exelent Tiket?</em></h3>
+      <div class="why-grid">
+        <div class="wy">
+          <div class="ico">🏷️</div>
+          <h4>Harga transparan</h4>
+          <p>Harga tampil di depan. Total final dikonfirmasi admin sebelum kamu membayar.</p>
+        </div>
+        <div class="wy">
+          <div class="ico">⚡</div>
+          <h4>Fast respon</h4>
+          <p>Chat dibalas cepat setiap hari, jam 07.00 – 21.00 WIB.</p>
+        </div>
+        <div class="wy">
+          <div class="ico">🎫</div>
+          <h4>E-ticket resmi</h4>
+          <p>Tiket diterbitkan resmi dari maskapai, dikirim langsung ke WhatsApp.</p>
+        </div>
+        <div class="wy">
+          <div class="ico">🔁</div>
+          <h4>Bantu reschedule</h4>
+          <p>Perubahan jadwal atau refund dibantu urus sampai tuntas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONI ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Kata mereka yang <em>sudah terbang</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tst">
+        <p class="q">Pesan jam 8 malam, e-ticket masuk WhatsApp 15 menit kemudian. Cepat banget.</p>
+        <div class="who"><b>Pak Haris</b><span>SUB → CGK</span></div>
+      </div>
+      <div class="tst">
+        <p class="q">Harganya sama seperti di aplikasi, tapi jauh lebih gampang. Tinggal chat, beres.</p>
+        <div class="who"><b>Bu Nia</b><span>SUB → DPS</span></div>
+      </div>
+      <div class="tst">
+        <p class="q">Ada perubahan jadwal dari maskapai, dibantu urus sampai dapat pengganti.</p>
+        <div class="who"><b>Mas Deni</b><span>CGK → SUB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Sering <em>ditanya</em></h2>
+    </div>
+    <div class="faq-wrap">
+      <details>
+        <summary>Apakah harga sudah termasuk pajak?</summary>
+        <p>Ya, harga yang tampil adalah perkiraan harga akhir per orang sekali jalan. Admin akan konfirmasi total pasti (sesuai tanggal yang kamu pilih) sebelum pembayaran.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara pembayarannya?</summary>
+        <p>Setelah admin konfirmasi total harga, pembayaran bisa lewat transfer bank atau e-wallet. E-ticket dikirim ke WhatsApp segera setelah pembayaran diterima.</p>
+      </details>
+      <details>
+        <summary>Bisa pesan untuk tanggal kapan saja?</summary>
+        <p>Bisa. Sebutkan tanggal berangkat di chat WhatsApp — harga bisa berbeda tergantung tanggal dan sisa kursi.</p>
+      </details>
+      <details>
+        <summary>Kalau penerbangan yang saya mau statusnya habis?</summary>
+        <p>Tetap bisa chat admin. Kami carikan alternatif jam atau maskapai lain di rute yang sama.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="sec">
+    <div class="cta-band">
+      <div>
+        <h2>Siap berangkat <em>minggu ini?</em></h2>
+        <p class="info">📍 Jl. Nasional III, Jl. Raya Lumajang – Jember<br />🕖 Buka setiap hari · 07.00 – 21.00 WIB</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-wa" id="ctaWa" href="#" target="_blank" rel="noopener">💬 Chat WhatsApp Sekarang</a>
+        <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Exelent%20Tiket%20Jl.%20Nasional%20III%20Jl.%20Raya%20Lumajang%20Jember" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
 <footer>
-  <p>&copy; 2026 Excellent Tiket. All rights reserved.</p>
+  <div class="foot-in">
+    <span class="fbrand">Exelent Tiket</span>
+    <nav class="foot-nav" aria-label="Navigasi contoh desain">
+      <a href="index.html">Beranda</a>
+      <a href="contoh2.html">Contoh 2</a>
+      <a href="contoh3.html">Contoh 3</a>
+      <a href="contoh4.html">Contoh 4</a>
+      <a href="contoh5.html">Contoh 5</a>
+    </nav>
+    <span>© <span id="year"></span> Exelent Tiket · <a id="footWa" href="#" target="_blank" rel="noopener">+<span id="waShow"></span></a></span>
+  </div>
 </footer>
 
+<script>
+/* ================================================================
+   ================  EDIT DATA DI BAGIAN INI SAJA  ================
+   ================================================================ */
+
+const BRAND     = "Exelent Tiket";
+const WA_NUMBER = "6281249996808";   // nomor WhatsApp admin (format 62..., tanpa + dan spasi)
+const UPDATED   = "17 Juli 2026";    // GANTI: tanggal terakhir update harga
+
+/* Daftar tiket.
+   - status : "ready" atau "habis"
+   - harga  : angka saja, tanpa titik (contoh: 850000) */
+const TIKET = [
+  { airline:"Lion Air",      kode:"JT-590",  warna:"#D6001C",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"CGK", kota:"Jakarta"},
+    berangkat:"06:00", tiba:"07:30", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:848000, status:"ready" },
+
+  { airline:"Citilink",      kode:"QG-711",  warna:"#009B4E",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"DPS", kota:"Denpasar"},
+    berangkat:"08:15", tiba:"10:05", durasi:"0j 50m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:702000, status:"ready" },
+
+  { airline:"Super Air Jet", kode:"IU-820",  warna:"#7B2D8B",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"UPG", kota:"Makassar"},
+    berangkat:"10:40", tiba:"13:10", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"—",     harga:915000, status:"ready" },
+
+  { airline:"Batik Air",     kode:"ID-6371", warna:"#0B4EA2",
+    dari:{kode:"CGK", kota:"Jakarta"},  ke:{kode:"SUB", kota:"Surabaya"},
+    berangkat:"14:20", tiba:"15:55", durasi:"1j 35m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:975000, status:"ready" },
+
+  { airline:"Garuda",        kode:"GA-448",  warna:"#0A5AA5",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"BPN", kota:"Balikpapan"},
+    berangkat:"07:30", tiba:"10:00", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:1420000, status:"ready" },
+
+  { airline:"Lion Air",      kode:"JT-262",  warna:"#D6001C",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"KNO", kota:"Medan"},
+    berangkat:"12:05", tiba:"15:00", durasi:"2j 55m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:1650000, status:"habis" },
+];
+
+/* ================================================================
+   ============  DI BAWAH INI TIDAK PERLU DIUBAH  =================
+   ================================================================ */
+
+const rupiah = n => new Intl.NumberFormat("id-ID").format(n);
+
+function waLink(t){
+  const pesan = `Halo admin ${BRAND}, saya mau pesan tiket:\n\n`+
+    `✈ ${t.airline} (${t.kode})\n`+
+    `${t.dari.kota} (${t.dari.kode}) → ${t.ke.kota} (${t.ke.kode})\n`+
+    `Jam ${t.berangkat} — harga Rp ${rupiah(t.harga)}\n\n`+
+    `Tanggal berangkat: ...\nJumlah penumpang: ...`;
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+}
+
+function renderFare(t, i){
+  const habis = t.status !== "ready";
+  return `
+  <article class="fare ${habis ? "habis" : ""}" style="animation-delay:${i*60}ms">
+    <div class="airline">
+      <span class="badge" style="background:${t.warna}">${t.airline.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</span>
+      <span>
+        <span class="nm">${t.airline}</span><br />
+        <span class="cd">${t.kode} · ${t.kelas} · Bagasi ${t.bagasi}</span>
+      </span>
+    </div>
+    <div class="route">
+      <div class="pt">
+        <div class="tm">${t.berangkat}</div>
+        <div class="ap">${t.dari.kode}</div>
+      </div>
+      <div class="lane" aria-hidden="true">
+        <span class="pl">✈</span>
+        <span class="du">${t.durasi}</span>
+      </div>
+      <div class="pt">
+        <div class="tm">${t.tiba}</div>
+        <div class="ap">${t.ke.kode}</div>
+      </div>
+    </div>
+    <div class="fprice">
+      <div class="lbl">Mulai dari</div>
+      <div class="val"><small>Rp</small> ${rupiah(t.harga)}</div>
+      <div class="per">/orang, sekali jalan</div>
+    </div>
+    <div class="act">
+      ${habis
+        ? `<span class="tag-habis">Habis</span>`
+        : `<a class="btn btn-wa" href="${waLink(t)}" target="_blank" rel="noopener" aria-label="Pesan ${t.airline} ${t.dari.kode} ke ${t.ke.kode} via WhatsApp">Pesan</a>`}
+    </div>
+  </article>`;
+}
+
+/* ---- render daftar + tab filter ---- */
+const faresEl = document.getElementById("fares");
+const tabsEl  = document.getElementById("tabs");
+let activeTab = "Semua";
+
+function render(){
+  const data = activeTab === "Semua"
+    ? TIKET
+    : TIKET.filter(t => t.ke.kota === activeTab);
+  faresEl.innerHTML = data.length
+    ? data.map(renderFare).join("")
+    : `<p class="empty">Tidak ada penerbangan untuk tujuan ini — chat admin untuk dicarikan.</p>`;
+}
+
+function renderTabs(){
+  const tujuan = ["Semua", ...new Set(TIKET.map(t => t.ke.kota))];
+  tabsEl.innerHTML = tujuan.map(k =>
+    `<button class="tab ${k===activeTab?"active":""}" data-k="${k}">${k}</button>`
+  ).join("");
+  tabsEl.querySelectorAll(".tab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      activeTab = btn.dataset.k;
+      renderTabs(); render();
+    });
+  });
+}
+
+/* ---- marquee: duplikasi isi agar loop mulus ---- */
+const track = document.getElementById("marqueeTrack");
+track.innerHTML += track.innerHTML;
+
+/* ---- pasang data umum ---- */
+document.getElementById("updatedAt").textContent = UPDATED;
+document.getElementById("year").textContent      = new Date().getFullYear();
+document.getElementById("waShow").textContent    = WA_NUMBER;
+
+const adminMsg = encodeURIComponent(`Halo admin ${BRAND}, saya mau tanya tiket pesawat.`);
+["topWa","heroWa","ctaWa","footWa"].forEach(id=>{
+  document.getElementById(id).href = `https://wa.me/${WA_NUMBER}?text=${adminMsg}`;
+});
+
+renderTabs();
+render();
+</script>
 </body>
 </html>
