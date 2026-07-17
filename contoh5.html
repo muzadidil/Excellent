@@ -3,339 +3,801 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Contoh 5 — Minimal Brutalism</title>
+<title>Exelent Tiket — Contoh 5 · Papan Kapur</title>
+<meta name="description" content="Exelent Tiket, Jl. Raya Lumajang – Jember. Cek harga tiket pesawat hari ini dan pesan langsung lewat WhatsApp. Desain alternatif 5: papan tulis hitam bergaya kapur." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
 <style>
-:root {
-  --black: #000000;
-  --white: #FFFFFF;
-  --gray-dark: #1A1A1A;
-  --gray-light: #F5F5F5;
-  --accent: #FF4444;
+/* ============================================================
+   EXELENT TIKET — Contoh 5
+   Tema: "Papan Kapur" — papan tulis hitam sungguhan, semua teks
+   terasa ditulis dengan kapur, bingkai kayu, catatan ditempel.
+   Beda total dari 4 halaman sebelumnya (malam/krem/biru/brutalist).
+   ============================================================ */
+:root{
+  --board:      #16241C;   /* papan tulis: hijau-hitam gelap */
+  --board-2:    #1C2C22;
+  --wood:       #6B4A33;
+  --wood-dark:  #4A3123;
+  --chalk:      #F4F0E2;   /* kapur putih-krem */
+  --chalk-dim:  #C9C3AE;
+  --yellow:     #FCE8A8;   /* kapur kuning */
+  --pink:       #FFB4C6;   /* kapur merah muda */
+  --blue:       #9FD8FF;   /* kapur biru */
+  --green:      #B9F0C9;   /* kapur hijau mint */
+  --paper:      #FBF3D9;   /* catatan kertas ditempel */
+  --ink:        #2B2116;   /* teks di atas kertas */
+  --wa:         #4FD188;
+  --wa-dark:    #33B26C;
+  --radius-hd:  255px 15px 225px 15px / 15px 225px 15px 255px; /* kotak "digambar tangan" */
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
 
-body {
-  background: var(--white);
-  color: var(--black);
-  font-family: 'Courier New', monospace;
-  line-height: 1.8;
-  overflow-x: hidden;
-  min-height: 100vh;
+body{
+  background:var(--board);
+  color:var(--chalk);
+  font-family:'Patrick Hand', cursive, sans-serif;
+  font-size:1.05rem;
+  line-height:1.6;
+  overflow-x:hidden;
+  position:relative;
 }
 
-header {
-  background: var(--black);
-  color: var(--white);
-  padding: 24px;
-  border-bottom: 4px solid var(--accent);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+/* ---- debu kapur: butiran halus di seluruh papan ---- */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px, #ffffff20 1px, transparent 0);
+  background-size:5px 5px;
+  opacity:.55;
+  mix-blend-mode:soft-light;
+}
+/* ---- vignette lembut ala foto papan tulis ---- */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 45%, #00000055 100%);
+}
+main, header, footer{ position:relative; z-index:1; }
+
+::selection{ background:var(--yellow); color:var(--ink); }
+a{ color:inherit; }
+:focus-visible{ outline:3px dashed var(--yellow); outline-offset:3px; }
+
+.disp{ font-family:'Caveat', cursive; }
+
+/* ---- garis bawah kapur (squiggle), dipakai di judul ---- */
+.squig{ position:relative; display:inline-block; }
+.squig::after{
+  content:"";
+  position:absolute; left:2%; right:2%; bottom:-4px; height:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M2 10 Q 15 2 30 10 T 60 10 T 90 10 T 120 10 T 150 10 T 180 10' fill='none' stroke='%23FCE8A8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-size:80px 14px;
+  opacity:.9;
 }
 
-nav {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* ============ NAVBAR (bingkai kayu) ============ */
+.nav{
+  position:sticky; top:0; z-index:90;
+  background:linear-gradient(180deg, var(--wood), var(--wood-dark));
+  border-bottom:6px solid var(--wood-dark);
+  box-shadow:0 6px 18px #00000055;
 }
-
-.logo {
-  font-size: 1.8rem;
-  font-weight: 900;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.nav::before{
+  content:"";
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, #00000012 0 2px, transparent 2px 26px);
+  pointer-events:none;
 }
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
+.nav-in{
+  max-width:1140px; margin:0 auto; padding:13px 24px;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  position:relative;
 }
-
-.nav-links a {
-  color: var(--white);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.2s;
-  position: relative;
+.brand{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--chalk);
 }
-
-.nav-links a:hover {
-  color: var(--accent);
+.brand .mark{
+  width:36px; height:36px; border-radius:50%;
+  background:var(--board); border:2px solid var(--chalk-dim);
+  display:grid; place-items:center; font-size:1rem;
+  box-shadow:inset 0 0 8px #00000080;
 }
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 80px 24px;
+.brand .word{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:1.5rem; letter-spacing:.01em;
 }
-
-.hero {
-  margin-bottom: 80px;
-  border: 4px solid var(--black);
-  padding: 60px 40px;
-  background: var(--gray-light);
+.nav-links{
+  display:flex; gap:4px; list-style:none;
+  margin-left:auto; align-items:center;
 }
-
-.hero h1 {
-  font-size: clamp(2.5rem, 10vw, 4.5rem);
-  margin-bottom: 20px;
-  letter-spacing: -2px;
-  line-height: 1.1;
-  text-transform: uppercase;
+.nav-links a{
+  display:block; padding:7px 13px; border-radius:8px;
+  font-size:.92rem; text-decoration:none;
+  color:#EFE6D6;
+  transition:background .2s, color .2s;
+  white-space:nowrap;
 }
-
-.hero p {
-  font-size: 1.2rem;
-  max-width: 600px;
-  font-weight: 300;
-  letter-spacing: 0.5px;
+.nav-links a:hover{ background:#00000030; color:#fff; }
+.nav-links a[aria-current="page"]{
+  background:#00000040; color:var(--yellow);
+  box-shadow:inset 0 0 0 1.5px #fce8a866;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 80px;
+.nav-wa{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--wa); color:#0F2417; text-decoration:none;
+  font-weight:700; font-size:.9rem;
+  padding:9px 18px; border-radius:var(--radius-hd);
+  box-shadow:0 4px 14px #00000050;
+  transition:background .2s, transform .2s;
 }
+.nav-wa:hover{ background:var(--wa-dark); color:#fff; transform:translateY(-1px) rotate(-1deg); }
 
-.block {
-  background: var(--gray-light);
-  border: 3px solid var(--black);
-  padding: 40px;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-}
-
-.block:hover {
-  background: var(--black);
-  color: var(--white);
-  transform: translate(-4px, -4px);
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-}
-
-.block h3 {
-  font-size: 1.4rem;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.block p {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  font-weight: 300;
-}
-
-.accent-line {
-  width: 40px;
-  height: 3px;
-  background: var(--accent);
-  margin-bottom: 20px;
-  transition: width 0.3s;
-}
-
-.block:hover .accent-line {
-  width: 80px;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 80px;
-}
-
-.feature-item {
-  border-left: 4px solid var(--accent);
-  padding-left: 24px;
-}
-
-.feature-item h4 {
-  font-size: 1.1rem;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.feature-item p {
-  font-size: 0.95rem;
-  font-weight: 300;
-  line-height: 1.8;
-}
-
-.cta-section {
-  background: var(--black);
-  color: var(--white);
-  padding: 60px 40px;
-  border: 4px solid var(--accent);
-  text-align: center;
-}
-
-.cta-section h2 {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.cta-section p {
-  font-size: 1rem;
-  margin-bottom: 30px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.cta-button {
-  background: var(--accent);
-  color: var(--white);
-  border: none;
-  padding: 16px 48px;
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Courier New', monospace;
-}
-
-.cta-button:hover {
-  background: var(--white);
-  color: var(--black);
-  transform: translate(2px, 2px);
-}
-
-footer {
-  background: var(--gray-light);
-  padding: 40px 24px;
-  border-top: 4px solid var(--black);
-  text-align: center;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    gap: 16px;
-    font-size: 0.8rem;
+@media (max-width:900px){
+  .nav-links{
+    order:3; width:100%; margin-left:0;
+    overflow-x:auto; padding-bottom:2px;
+    scrollbar-width:none;
   }
-  .hero {
-    padding: 40px 20px;
-  }
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-  .cta-section {
-    padding: 40px 20px;
-  }
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-wa{ margin-left:auto; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  max-width:1140px; margin:0 auto;
+  padding:60px 24px 20px;
+  position:relative;
+  text-align:center;
+}
+.hero .kicker{
+  font-size:1rem; color:var(--chalk-dim);
+  letter-spacing:.04em;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:clamp(2.6rem, 8vw, 5rem);
+  line-height:1.08;
+  max-width:820px; margin:0 auto;
+}
+.hero h1 .hl{ color:var(--pink); }
+.hero .sub{
+  max-width:520px; margin:20px auto 0;
+  color:var(--chalk-dim); font-size:1.12rem;
+}
+.hero .sub b{ color:var(--chalk); }
+.hero-actions{
+  display:flex; gap:16px; margin-top:30px; flex-wrap:wrap;
+  justify-content:center;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:13px 26px;
+  font-family:'Patrick Hand', cursive; font-size:1.02rem;
+  text-decoration:none; cursor:pointer; border:none;
+  border-radius:var(--radius-hd);
+  transition:transform .2s, background .2s, box-shadow .2s;
+}
+.btn.chalk{
+  background:transparent; color:var(--chalk);
+  border:3px solid var(--chalk);
+}
+.btn.chalk:hover{ background:#ffffff12; transform:translateY(-2px) rotate(-1deg); }
+.btn.wa{
+  background:var(--wa); color:#0F2417; font-weight:700;
+  box-shadow:0 8px 22px #4fd18855;
+}
+.btn.wa:hover{ background:var(--wa-dark); color:#fff; transform:translateY(-2px) rotate(1deg); }
+.btn svg{ width:19px; height:19px; flex-shrink:0; }
+
+/* ---- jalur terbang gambar tangan ---- */
+.flight-doodle{
+  max-width:640px; margin:34px auto 0; position:relative;
+  pointer-events:none;
+}
+.flight-doodle svg{ width:100%; height:auto; display:block; opacity:.55; }
+.flight-doodle .plane{
+  position:absolute; top:14%; left:56%;
+  font-size:1.6rem; transform:rotate(-18deg);
+  filter:drop-shadow(0 0 6px #00000080);
+}
+.flight-doodle .tag{
+  position:absolute; font-family:'Caveat', cursive; font-weight:700;
+  font-size:1.3rem; color:var(--blue);
+}
+.flight-doodle .tag.a{ left:2%; top:70%; }
+.flight-doodle .tag.b{ right:0%; top:4%; }
+@media (max-width:640px){ .flight-doodle{ display:none; } }
+
+/* ---- rak kapur dekoratif ---- */
+.tray{
+  max-width:1140px; margin:40px auto 0; padding:0 24px;
+  display:flex; justify-content:center; gap:14px;
+  align-items:flex-end;
+}
+.stick{
+  width:30px; height:9px; border-radius:5px;
+  box-shadow:0 3px 6px #00000060;
+}
+.stick.c1{ background:var(--chalk); transform:rotate(-6deg); }
+.stick.c2{ background:var(--yellow); transform:rotate(3deg); }
+.stick.c3{ background:var(--pink); transform:rotate(-2deg); }
+.eraser{
+  width:52px; height:20px; border-radius:5px;
+  background:linear-gradient(180deg, #8b6a4f, #6b4a33);
+  box-shadow:0 3px 6px #00000060;
+  position:relative;
+}
+.eraser::before{
+  content:""; position:absolute; inset:3px 3px auto 3px; height:5px;
+  background:repeating-linear-gradient(90deg, #00000030 0 3px, transparent 3px 6px);
+  border-radius:3px;
+}
+@media (max-width:640px){ .tray{ display:none; } }
+
+/* ============ SEKSI UMUM ============ */
+.sec{ max-width:1140px; margin:0 auto; padding:64px 24px 0; }
+.sec-head{ text-align:center; margin-bottom:32px; }
+.sec-head h2{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:clamp(2rem, 4.6vw, 2.9rem);
+}
+.sec-head h2 .hl{ color:var(--yellow); }
+.sec-head .note{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:8px; font-size:.9rem; color:var(--chalk-dim);
+}
+.sec-head .note .dot{
+  width:7px; height:7px; border-radius:50%; background:var(--pink);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* ============ CHIP FILTER (lingkari pilihan) ============ */
+.chips{
+  display:flex; gap:10px; flex-wrap:wrap;
+  justify-content:center; margin-bottom:30px;
+}
+.chip{
+  font-family:'Patrick Hand', cursive; font-size:1rem;
+  background:transparent; color:var(--chalk-dim);
+  border:2px dashed #ffffff33;
+  padding:8px 18px; border-radius:999px; cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{ border-color:var(--chalk); color:var(--chalk); }
+.chip.active{
+  color:var(--yellow); border:2.5px solid var(--yellow);
+  border-radius:50% / 60%;
+  transform:rotate(-2deg);
+  box-shadow:0 0 14px #fce8a833;
+}
+
+/* ============ PAPAN MENU TIKET ============ */
+.board-menu{
+  border:2px dashed #ffffff2a; border-radius:16px;
+  padding:8px 26px;
+}
+.row{
+  display:flex; align-items:center; gap:14px;
+  padding:18px 4px;
+  border-bottom:2px dashed #ffffff22;
+  flex-wrap:wrap;
+}
+.row:last-child{ border-bottom:none; }
+.row .air{
+  min-width:170px;
+  display:flex; flex-direction:column; gap:2px;
+}
+.row .air .nm{ font-size:1.05rem; color:var(--chalk); }
+.row .air .cd{ font-size:.82rem; color:var(--chalk-dim); font-family:'Patrick Hand'; }
+.row .route{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:1.5rem; color:var(--blue);
+  white-space:nowrap;
+}
+.row .route small{
+  font-family:'Patrick Hand', cursive; font-size:.78rem;
+  color:var(--chalk-dim); margin-left:4px;
+}
+.row .star{
+  font-family:'Patrick Hand'; font-size:.78rem; color:var(--green);
+  border:1.5px dashed var(--green); border-radius:999px;
+  padding:2px 10px; white-space:nowrap;
+}
+.row .leader{
+  flex:1; min-width:40px; height:0;
+  border-bottom:3px dotted #ffffff3a;
+  transform:translateY(-8px);
+}
+.row .price{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:1.7rem; color:var(--yellow);
+  white-space:nowrap;
+}
+.row .price small{
+  font-family:'Patrick Hand'; font-size:.72rem; color:var(--chalk-dim);
+  display:block; margin-top:-6px;
+}
+.row .btn-sm{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--wa); color:#0F2417; text-decoration:none;
+  font-family:'Patrick Hand'; font-weight:700; font-size:.92rem;
+  padding:8px 16px; border-radius:var(--radius-hd);
+  transition:background .2s, transform .2s;
+  white-space:nowrap;
+}
+.row .btn-sm:hover{ background:var(--wa-dark); color:#fff; transform:translateY(-2px); }
+
+.row.habis{ opacity:.5; }
+.row.habis .route, .row.habis .price{ text-decoration:line-through wavy #ffffff55; }
+.row .stamp-habis{
+  font-family:'Caveat', cursive; font-weight:700; font-size:1.1rem;
+  color:var(--pink); border:2px solid var(--pink); border-radius:8px;
+  padding:2px 12px; transform:rotate(-6deg); white-space:nowrap;
+}
+.empty{
+  text-align:center; color:var(--chalk-dim); padding:36px 0;
+  font-family:'Caveat', cursive; font-size:1.3rem;
+}
+
+@media (max-width:760px){
+  .row{ gap:8px; }
+  .row .leader{ display:none; }
+  .row{ justify-content:space-between; }
+}
+
+/* ============ CHECKLIST KENAPA KAMI ============ */
+.check-grid{
+  display:grid; grid-template-columns:repeat(2, 1fr); gap:22px 40px;
+  max-width:820px; margin:0 auto;
+}
+.chk{ display:flex; gap:14px; align-items:flex-start; }
+.chk .mark{
+  font-family:'Caveat', cursive; font-weight:700; font-size:1.7rem;
+  color:var(--green); flex-shrink:0; line-height:1;
+}
+.chk h3{ font-family:'Caveat', cursive; font-weight:700; font-size:1.35rem; color:var(--chalk); }
+.chk p{ font-size:.96rem; color:var(--chalk-dim); margin-top:2px; }
+@media (max-width:640px){ .check-grid{ grid-template-columns:1fr; } }
+
+/* ============ LANGKAH ============ */
+.steps{
+  display:flex; align-items:center; justify-content:center;
+  gap:8px; flex-wrap:wrap;
+}
+.stp{
+  width:230px; text-align:center;
+  border:2.5px solid var(--chalk-dim); border-radius:var(--radius-hd);
+  padding:26px 20px;
+}
+.stp:nth-child(odd){ transform:rotate(-1deg); }
+.stp:nth-child(even){ transform:rotate(1deg); }
+.stp .n{
+  font-family:'Caveat', cursive; font-weight:700; font-size:2.4rem;
+  color:var(--yellow);
+}
+.stp h3{ font-size:1.15rem; color:var(--chalk); margin:6px 0 4px; }
+.stp p{ font-size:.88rem; color:var(--chalk-dim); }
+.stp-arrow{
+  font-family:'Caveat', cursive; font-size:2rem; color:var(--chalk-dim);
+  transform:rotate(0deg);
+}
+@media (max-width:820px){
+  .steps{ flex-direction:column; }
+  .stp-arrow{ transform:rotate(90deg); }
+}
+
+/* ============ CATATAN TESTIMONI (kertas ditempel) ============ */
+.note-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
+}
+.note{
+  background:var(--paper); color:var(--ink);
+  border-radius:3px; padding:24px 22px 20px;
+  font-family:'Patrick Hand', cursive; font-size:1.02rem;
+  box-shadow:0 14px 30px #00000050;
+  position:relative;
+}
+.note:nth-child(1){ transform:rotate(-2.5deg); }
+.note:nth-child(2){ transform:rotate(1.5deg); }
+.note:nth-child(3){ transform:rotate(-1deg); }
+.note::before{
+  content:"";
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-3deg);
+  width:70px; height:22px;
+  background:#EFE0A8cc;
+  box-shadow:0 2px 4px #00000040;
+}
+.note .q::before{ content:"“ "; font-family:'Caveat', cursive; font-weight:700; }
+.note .who{
+  margin-top:14px; padding-top:10px; border-top:1.5px dashed #00000030;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Caveat', cursive; font-weight:700; font-size:1.1rem;
+}
+.note .who span{ font-family:'Patrick Hand'; font-size:.78rem; color:#5a4a33; }
+@media (max-width:860px){ .note-grid{ grid-template-columns:1fr; } }
+
+/* ============ FAQ (catatan terlipat) ============ */
+.faq-wrap{ max-width:740px; margin:0 auto; }
+.faq-wrap details{
+  background:var(--paper); color:var(--ink);
+  border-radius:6px; margin-bottom:14px; overflow:hidden;
+  box-shadow:0 8px 18px #00000040;
+}
+.faq-wrap details:nth-child(odd){ transform:rotate(-0.6deg); }
+.faq-wrap details:nth-child(even){ transform:rotate(0.6deg); }
+.faq-wrap summary{
+  cursor:pointer; list-style:none;
+  padding:16px 20px; font-family:'Caveat', cursive; font-weight:700; font-size:1.25rem;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.faq-wrap summary::-webkit-details-marker{ display:none; }
+.faq-wrap summary::after{
+  content:"?"; font-family:'Caveat', cursive; font-weight:700;
+  color:#8a6a3a; font-size:1.4rem; flex-shrink:0;
+}
+.faq-wrap details[open] summary::after{ content:"!"; }
+.faq-wrap details p{
+  padding:0 20px 18px; font-family:'Patrick Hand'; font-size:.94rem; color:#4a3c28;
+}
+
+/* ============ CTA (dilingkari kapur) ============ */
+.cta-box{
+  border:3px dashed var(--yellow); border-radius:20px;
+  padding:44px 38px;
+  text-align:center;
+  position:relative;
+}
+.cta-box h2{
+  font-family:'Caveat', cursive; font-weight:700;
+  font-size:clamp(2rem, 4.6vw, 2.8rem);
+}
+.cta-box h2 .hl{ color:var(--pink); }
+.cta-box .info{
+  margin-top:12px; color:var(--chalk-dim); font-size:.98rem; line-height:1.8;
+}
+.cta-actions{
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  margin-top:24px;
+}
+.arrow-note{
+  font-family:'Caveat', cursive; font-weight:700; color:var(--yellow);
+  font-size:1.2rem;
+}
+.maps-link{
+  font-size:.9rem; color:var(--chalk-dim); text-decoration:none;
+  border-bottom:1px dashed #ffffff55;
+}
+.maps-link:hover{ color:var(--chalk); }
+
+/* ============ FOOTER (ledge kayu) ============ */
+footer{
+  margin-top:70px;
+  background:linear-gradient(180deg, var(--wood-dark), #3a2519);
+  border-top:6px solid var(--wood);
+}
+.foot-in{
+  max-width:1140px; margin:0 auto; padding:28px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+  font-size:.85rem; color:#D9C9AE;
+}
+.foot-in .fbrand{
+  font-family:'Caveat', cursive; font-weight:700; font-size:1.2rem; color:var(--chalk);
+}
+.foot-in a{ color:#D9C9AE; text-decoration:none; }
+.foot-in a:hover{ color:#fff; }
+.foot-nav{ display:flex; gap:16px; flex-wrap:wrap; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:640px){
+  .steps{ gap:4px; }
+  .cta-box{ padding:32px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+  html{ scroll-behavior:auto; }
 }
 </style>
 </head>
 <body>
 
-<header>
-  <nav>
-    <div class="logo">EXCELLENT</div>
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark">✈</span>
+      <span class="word">Exelent Tiket</span>
+    </a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="contoh2.html">02</a></li>
-      <li><a href="contoh3.html">03</a></li>
-      <li><a href="contoh4.html">04</a></li>
-      <li><a href="contoh5.html">05</a></li>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="contoh2.html">Contoh 2</a></li>
+      <li><a href="contoh3.html">Contoh 3</a></li>
+      <li><a href="contoh4.html">Contoh 4</a></li>
+      <li><a href="contoh5.html" aria-current="page">Contoh 5</a></li>
     </ul>
-  </nav>
+    <a class="nav-wa" id="topWa" href="#" target="_blank" rel="noopener">💬 Chat Admin</a>
+  </div>
 </header>
 
-<div class="container">
+<main>
+  <!-- ============ HERO ============ -->
   <section class="hero">
-    <h1>Minimal Brutalism</h1>
-    <p>Raw. Bold. Direct. Desain tanpa hiasan dengan filosofi less is more. Typography sebagai raja, whitespace sebagai raja kedua.</p>
-  </section>
-
-  <div class="grid">
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Structure</h3>
-      <p>Arsitektur desain yang kuat. Setiap elemen memiliki tujuan. Tidak ada yang berlebihan, tidak ada yang kurang.</p>
+    <p class="kicker">— papan pengumuman Exelent Tiket —</p>
+    <h1>Mau terbang? <span class="hl squig">Tinggal tulis chat</span> aja!</h1>
+    <p class="sub">Harga hari ini ditulis lengkap di papan bawah. Pilih rute, klik tombol hijau, <b>e-ticket resmi langsung dikirim ke WhatsApp kamu.</b></p>
+    <div class="hero-actions">
+      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9A9.87 9.87 0 0 0 12.04 2m0 18.01h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.2-8.24 8.2m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.27"/></svg>
+        Tanya Admin
+      </a>
+      <a class="btn chalk" href="#harga">Lihat Papan Harga ↓</a>
     </div>
 
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Honesty</h3>
-      <p>Kejujuran dalam desain. Material ditampilkan apa adanya. Transparansi dalam setiap aspek komunikasi visual.</p>
+    <div class="flight-doodle" aria-hidden="true">
+      <svg viewBox="0 0 600 140" fill="none">
+        <path d="M20,110 C150,20 300,150 580,30" stroke="#F4F0E2" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+      </svg>
+      <span class="plane">✈</span>
+      <span class="tag a">SUB</span>
+      <span class="tag b">CGK</span>
     </div>
 
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Power</h3>
-      <p>Kekuatan dalam kesederhanaan. Typography yang bold. Kontras yang tajam menciptakan dampak visual maksimal.</p>
-    </div>
-
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Purpose</h3>
-      <p>Setiap desain keputusan memiliki alasan. Fungsionalitas di atas estetika. Namun estetika lahir dari fungsi.</p>
-    </div>
-
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Clarity</h3>
-      <p>Kejelasan komunikasi adalah prioritas. Tidak ada ambiguitas. Pesan langsung dan kuat diterima audience.</p>
-    </div>
-
-    <div class="block">
-      <div class="accent-line"></div>
-      <h3>Legacy</h3>
-      <p>Desain yang bertahan lama. Tidak mengikuti tren sesaat. Ciptakan sesuatu yang akan relevan bertahun-tahun.</p>
-    </div>
-  </div>
-
-  <section class="feature-grid">
-    <div class="feature-item">
-      <h4>01. Typography First</h4>
-      <p>Font selection adalah keputusan desain terpenting. Monospace dan serif menciptakan identitas yang kuat dan memorable untuk brand Anda.</p>
-    </div>
-
-    <div class="feature-item">
-      <h4>02. Whitespace Master</h4>
-      <p>Ruang kosong bukan pemborosan. Whitespace adalah elemen desain yang seaktif elemen lainnya. Memberikan napas pada desain.</p>
-    </div>
-
-    <div class="feature-item">
-      <h4>03. Grid System</h4>
-      <p>Sistem grid yang konsisten menciptakan harmoni. Setiap elemen snap ke grid. Presisi dan order adalah kunci minimalism.</p>
-    </div>
-
-    <div class="feature-item">
-      <h4>04. Contrast Matters</h4>
-      <p>Kontras warna dan ukuran menciptakan hierarchy. Black dan white adalah pilihan yang paling kuat dan timeless.</p>
+    <div class="tray" aria-hidden="true">
+      <span class="stick c1"></span>
+      <span class="stick c2"></span>
+      <span class="stick c3"></span>
+      <span class="eraser"></span>
     </div>
   </section>
 
-  <section class="cta-section">
-    <h2>Ready to Simplify?</h2>
-    <p>Desain minimal tidak berarti membosankan. Sebaliknya, kesederhanaan menciptakan elegance yang timeless dan professional.</p>
-    <button class="cta-button">Get Started</button>
+  <!-- ============ PAPAN HARGA ============ -->
+  <section class="sec" id="harga">
+    <div class="sec-head">
+      <h2>Papan harga <span class="hl">hari ini</span></h2>
+      <span class="note"><span class="dot"></span> ditulis ulang: <span id="updatedAt"></span></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter tujuan"></div>
+    <div class="board-menu" id="boardMenu" aria-live="polite"></div>
   </section>
-</div>
 
+  <!-- ============ KENAPA KAMI ============ -->
+  <section class="sec">
+    <div class="sec-head"><h2>Kenapa pilih <span class="hl">Exelent Tiket?</span></h2></div>
+    <div class="check-grid">
+      <div class="chk"><span class="mark">✓</span><div><h3>Harga transparan</h3><p>Harga tampil di depan. Total final dikonfirmasi admin sebelum kamu bayar.</p></div></div>
+      <div class="chk"><span class="mark">✓</span><div><h3>Fast respon</h3><p>Chat dibalas cepat setiap hari, jam 07.00 – 21.00 WIB.</p></div></div>
+      <div class="chk"><span class="mark">✓</span><div><h3>E-ticket resmi</h3><p>Diterbitkan resmi dari maskapai, dikirim langsung ke WhatsApp.</p></div></div>
+      <div class="chk"><span class="mark">✓</span><div><h3>Bantu reschedule</h3><p>Perubahan jadwal atau refund dibantu urus sampai tuntas.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ LANGKAH ============ -->
+  <section class="sec">
+    <div class="sec-head"><h2>Tiga langkah <span class="hl">saja</span></h2></div>
+    <div class="steps">
+      <div class="stp">
+        <span class="n">1</span>
+        <h3>Pilih penerbangan</h3>
+        <p>Cek rute dan harga di papan atas.</p>
+      </div>
+      <span class="stp-arrow">→</span>
+      <div class="stp">
+        <span class="n">2</span>
+        <h3>Klik tombol WA</h3>
+        <p>Detail otomatis terisi, tinggal kirim.</p>
+      </div>
+      <span class="stp-arrow">→</span>
+      <div class="stp">
+        <span class="n">3</span>
+        <h3>Bayar &amp; terbang</h3>
+        <p>E-ticket masuk ke WhatsApp kamu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONI ============ -->
+  <section class="sec">
+    <div class="sec-head"><h2>Catatan dari <span class="hl">pelanggan</span></h2></div>
+    <div class="note-grid">
+      <div class="note">
+        <p class="q">Pesan jam 8 malam, e-ticket masuk WhatsApp 15 menit kemudian. Cepat banget.</p>
+        <div class="who">Pak Haris<span>SUB → CGK</span></div>
+      </div>
+      <div class="note">
+        <p class="q">Harganya sama seperti di aplikasi, tapi jauh lebih gampang. Tinggal chat, beres.</p>
+        <div class="who">Bu Nia<span>SUB → DPS</span></div>
+      </div>
+      <div class="note">
+        <p class="q">Ada perubahan jadwal dari maskapai, dibantu urus sampai dapat pengganti.</p>
+        <div class="who">Mas Deni<span>CGK → SUB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec">
+    <div class="sec-head"><h2>Sering <span class="hl">ditanya</span></h2></div>
+    <div class="faq-wrap">
+      <details>
+        <summary>Apakah harga sudah termasuk pajak?</summary>
+        <p>Ya, harga yang tampil adalah perkiraan harga akhir per orang sekali jalan. Admin akan konfirmasi total pasti (sesuai tanggal yang kamu pilih) sebelum pembayaran.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara pembayarannya?</summary>
+        <p>Setelah admin konfirmasi total harga, pembayaran bisa lewat transfer bank atau e-wallet. E-ticket dikirim ke WhatsApp segera setelah pembayaran diterima.</p>
+      </details>
+      <details>
+        <summary>Bisa pesan untuk tanggal kapan saja?</summary>
+        <p>Bisa. Sebutkan tanggal berangkat di chat WhatsApp — harga bisa berbeda tergantung tanggal dan sisa kursi.</p>
+      </details>
+      <details>
+        <summary>Kalau penerbangan yang saya mau statusnya habis?</summary>
+        <p>Tetap bisa chat admin. Kami carikan alternatif jam atau maskapai lain di rute yang sama.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="sec">
+    <div class="cta-box">
+      <h2>Sudah siap <span class="hl">berangkat?</span></h2>
+      <p class="info">📍 Jl. Nasional III, Jl. Raya Lumajang – Jember<br />🕖 Buka setiap hari · 07.00 – 21.00 WIB</p>
+      <div class="cta-actions">
+        <span class="arrow-note">↓ klik ini ↓</span>
+        <a class="btn wa" id="ctaWa" href="#" target="_blank" rel="noopener">💬 Chat WhatsApp Sekarang</a>
+        <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Exelent%20Tiket%20Jl.%20Nasional%20III%20Jl.%20Raya%20Lumajang%20Jember" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
 <footer>
-  <p>&copy; 2026 Excellent Tiket. Less is more.</p>
+  <div class="foot-in">
+    <span class="fbrand">Exelent Tiket</span>
+    <nav class="foot-nav" aria-label="Navigasi contoh desain">
+      <a href="index.html">Beranda</a>
+      <a href="contoh2.html">Contoh 2</a>
+      <a href="contoh3.html">Contoh 3</a>
+      <a href="contoh4.html">Contoh 4</a>
+      <a href="contoh5.html">Contoh 5</a>
+    </nav>
+    <span>© <span id="year"></span> Exelent Tiket · <a id="footWa" href="#" target="_blank" rel="noopener">+<span id="waShow"></span></a></span>
+  </div>
 </footer>
 
+<script>
+/* ================================================================
+   ================  EDIT DATA DI BAGIAN INI SAJA  ================
+   ================================================================ */
+
+const BRAND     = "Exelent Tiket";
+const WA_NUMBER = "6281249996808";   // nomor WhatsApp admin (format 62..., tanpa + dan spasi)
+const UPDATED   = "17 Juli 2026";    // GANTI: tanggal terakhir update harga
+
+/* Daftar tiket.
+   - status : "ready" atau "habis"
+   - harga  : angka saja, tanpa titik (contoh: 850000) */
+const TIKET = [
+  { airline:"Lion Air",      kode:"JT-590",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"CGK", kota:"Jakarta"},
+    berangkat:"06:00", tiba:"07:30", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:848000, status:"ready" },
+
+  { airline:"Citilink",      kode:"QG-711",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"DPS", kota:"Denpasar"},
+    berangkat:"08:15", tiba:"10:05", durasi:"0j 50m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:702000, status:"ready" },
+
+  { airline:"Super Air Jet", kode:"IU-820",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"UPG", kota:"Makassar"},
+    berangkat:"10:40", tiba:"13:10", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"—",     harga:915000, status:"ready" },
+
+  { airline:"Batik Air",     kode:"ID-6371",
+    dari:{kode:"CGK", kota:"Jakarta"},  ke:{kode:"SUB", kota:"Surabaya"},
+    berangkat:"14:20", tiba:"15:55", durasi:"1j 35m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:975000, status:"ready" },
+
+  { airline:"Garuda",        kode:"GA-448",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"BPN", kota:"Balikpapan"},
+    berangkat:"07:30", tiba:"10:00", durasi:"1j 30m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:1420000, status:"ready" },
+
+  { airline:"Lion Air",      kode:"JT-262",
+    dari:{kode:"SUB", kota:"Surabaya"}, ke:{kode:"KNO", kota:"Medan"},
+    berangkat:"12:05", tiba:"15:00", durasi:"2j 55m",
+    kelas:"Ekonomi", bagasi:"20 kg", harga:1650000, status:"habis" },
+];
+
+/* ================================================================
+   ============  DI BAWAH INI TIDAK PERLU DIUBAH  =================
+   ================================================================ */
+
+const rupiah = n => new Intl.NumberFormat("id-ID").format(n);
+
+function waLink(t){
+  const pesan = `Halo admin ${BRAND}, saya mau pesan tiket:\n\n`+
+    `✈ ${t.airline} (${t.kode})\n`+
+    `${t.dari.kota} (${t.dari.kode}) → ${t.ke.kota} (${t.ke.kode})\n`+
+    `Jam ${t.berangkat} — harga Rp ${rupiah(t.harga)}\n\n`+
+    `Tanggal berangkat: ...\nJumlah penumpang: ...`;
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+}
+
+/* ---- baris papan menu ---- */
+function renderRow(t, cheapestKode){
+  const habis = t.status !== "ready";
+  return `
+  <div class="row ${habis ? "habis" : ""}">
+    <div class="air">
+      <span class="nm">✈ ${t.airline}</span>
+      <span class="cd">${t.kode} · ${t.kelas} · bagasi ${t.bagasi}</span>
+    </div>
+    <span class="route">${t.dari.kode} → ${t.ke.kode}<small>${t.berangkat}–${t.tiba} · ${t.durasi}</small></span>
+    ${!habis && t.kode === cheapestKode ? `<span class="star">★ termurah</span>` : ""}
+    <span class="leader" aria-hidden="true"></span>
+    ${habis
+      ? `<span class="stamp-habis">Habis!</span>`
+      : `<span class="price"><small>mulai</small>Rp ${rupiah(t.harga)}</span>`}
+    ${habis
+      ? ""
+      : `<a class="btn-sm" href="${waLink(t)}" target="_blank" rel="noopener" aria-label="Pesan ${t.airline} ${t.dari.kode} ke ${t.ke.kode} via WhatsApp">Pesan</a>`}
+  </div>`;
+}
+
+const boardMenu = document.getElementById("boardMenu");
+const chipsEl   = document.getElementById("chips");
+let activeCity = "Semua";
+
+function render(){
+  const data = activeCity === "Semua"
+    ? TIKET
+    : TIKET.filter(t => t.ke.kota === activeCity);
+
+  const ready = data.filter(t => t.status === "ready");
+  const cheapestKode = ready.length
+    ? ready.reduce((min, t) => t.harga < min.harga ? t : min, ready[0]).kode
+    : null;
+
+  boardMenu.innerHTML = data.length
+    ? data.map(t => renderRow(t, cheapestKode)).join("")
+    : `<p class="empty">// papan kosong untuk tujuan ini — coret admin lewat WhatsApp yuk</p>`;
+}
+
+function renderChips(){
+  const tujuan = ["Semua", ...new Set(TIKET.map(t => t.ke.kota))];
+  chipsEl.innerHTML = tujuan.map(k =>
+    `<button class="chip ${k===activeCity?"active":""}" data-k="${k}">${k}</button>`
+  ).join("");
+  chipsEl.querySelectorAll(".chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      activeCity = btn.dataset.k;
+      renderChips(); render();
+    });
+  });
+}
+
+/* ---- pasang data umum ---- */
+document.getElementById("updatedAt").textContent = UPDATED;
+document.getElementById("year").textContent      = new Date().getFullYear();
+document.getElementById("waShow").textContent    = WA_NUMBER;
+
+const adminMsg = encodeURIComponent(`Halo admin ${BRAND}, saya mau tanya tiket pesawat.`);
+["topWa","heroWa","ctaWa","footWa"].forEach(id=>{
+  document.getElementById(id).href = `https://wa.me/${WA_NUMBER}?text=${adminMsg}`;
+});
+
+renderChips();
+render();
+</script>
 </body>
 </html>
